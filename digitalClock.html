@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #141414;
+        color: #fff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+      }
+
+      #heading {
+        margin-bottom: 20px;
+        font-size: 3rem;
+        letter-spacing: 2px;
+      }
+
+      .clock-container {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(5px);
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="heading">Digital Clock</h1>
+    <div class="clock-container" id="clock"></div>
+
+    <script>
+      const clockDiv = document.getElementById("clock");
+
+      setInterval(updatedTime, 1000);
+
+      function updatedTime() {
+        const now = new Date();
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let seconds = now.getSeconds();
+
+        // optional leading zeros
+        hours = hours < 10 ? "0" + hours : hours;
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        const time = hours + " : " + minutes + " : " + seconds;
+        clockDiv.textContent = time;
+      }
+
+      // initial call
+      updatedTime();
+    </script>
+  </body>
+</html>
